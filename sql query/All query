@@ -1,0 +1,56 @@
+create database trip_management
+
+CREATE TABLE tour_categories (
+  category_id INT AUTO_INCREMENT ,
+  title VARCHAR(150) NOT NULL,
+  image_url VARCHAR(150) DEFAULT NULL,
+  event_count INT(11) DEFAULT 0,
+  PRIMARY KEY (category_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+INSERT INTO `tour_categories` (`category_id`, `title`, `image_url`, `event_count`) VALUES
+(1, 'Two Days Trek', 'https://nammatrip.in/uploads/event_category/event_category1744528152.jpg', 18),
+(2, 'All Tours', 'https://nammatrip.in/uploads/event_category/event_category1744564456.png', 62),
+(3, 'One day outing', 'https://nammatrip.in/uploads/event_category/event_category1747211783.png', 7),
+(4, 'Upcoming Treks And Trips Bangalore', 'https://nammatrip.in/event-category/upcoming-treks-and-trips-bangalore', 8);
+
+
+CREATE TABLE upcoming_events (
+  event_id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  image_url VARCHAR(255) NOT NULL,
+  days INT NOT NULL,
+  nights INT NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `upcoming_events` (`event_id`, `title`, `image_url`, `days`, `nights`, `price`, `created_at`, `updated_at`) VALUES (NULL, 'Book Gadaikallu Trek – Jamalabad Fort Adventure', 'https://nammatrip.in/uploads/events/59/cover_image_68562a89b317c.webp', '2', '1', '2099', current_timestamp(), current_timestamp())
+INSERT INTO `upcoming_events` (`event_id`, `title`, `image_url`, `days`, `nights`, `price`, `created_at`, `updated_at`) VALUES (NULL, 'Gokarna Beach Trek with Murudeshwar - Bangalore', 'https://nammatrip.in/uploads/events/35/cover_image_69009240bf014.jpg', '2', '1', '2499', current_timestamp(), current_timestamp())
+INSERT INTO `upcoming_events` (`event_id`, `title`, `image_url`, `days`, `nights`, `price`, `created_at`, `updated_at`) VALUES (NULL, 'Tadiandamol Trek From Bangalore', 'https://nammatrip.in/uploads/events/43/cover_image_685669f4f0a79.webp', '2', '1', '2499', current_timestamp(), current_timestamp())
+
+
+CREATE TABLE unique_destinations (
+  destination_id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  image_url VARCHAR(255) NOT NULL,
+  days INT NOT NULL,
+  nights INT NOT NULL,
+  price VARCHAR(250) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+Create Table for Users
+CREATE TABLE users (
+  user_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  refresh_token TEXT DEFAULT NULL
+);
